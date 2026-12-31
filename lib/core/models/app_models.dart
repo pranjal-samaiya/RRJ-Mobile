@@ -156,17 +156,17 @@ class AppSettingsModel extends Equatable {
 
   @override
   List<Object?> get props => [
-        storeName,
-        currency,
-        taxEnabled,
-        taxRate,
-        receiptHeader,
-        receiptFooter,
-        language,
-        allowNegativeStock,
-        cashierPin,
-        adminPassword,
-      ];
+    storeName,
+    currency,
+    taxEnabled,
+    taxRate,
+    receiptHeader,
+    receiptFooter,
+    language,
+    allowNegativeStock,
+    cashierPin,
+    adminPassword,
+  ];
 }
 
 class ProductUpsertInput extends Equatable {
@@ -200,19 +200,19 @@ class ProductUpsertInput extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        name,
-        sku,
-        barcode,
-        categoryId,
-        cost,
-        price,
-        stockQty,
-        lowStockThreshold,
-        unit,
-        notes,
-        imagePath,
-      ];
+    id,
+    name,
+    sku,
+    barcode,
+    categoryId,
+    cost,
+    price,
+    stockQty,
+    lowStockThreshold,
+    unit,
+    notes,
+    imagePath,
+  ];
 }
 
 class StockMovementInput extends Equatable {
@@ -234,13 +234,13 @@ class StockMovementInput extends Equatable {
 
   @override
   List<Object?> get props => [
-        productId,
-        type,
-        qtyChange,
-        reason,
-        supplierId,
-        unitCost,
-      ];
+    productId,
+    type,
+    qtyChange,
+    reason,
+    supplierId,
+    unitCost,
+  ];
 }
 
 class ProductFilter extends Equatable {
@@ -312,11 +312,7 @@ class SupplierModel extends Equatable {
 }
 
 class InvoiceFilter extends Equatable {
-  const InvoiceFilter({
-    this.from,
-    this.to,
-    this.paymentMethod,
-  });
+  const InvoiceFilter({this.from, this.to, this.paymentMethod});
 
   final DateTime? from;
   final DateTime? to;
@@ -344,7 +340,14 @@ class SaleSummary extends Equatable {
   final SaleStatus status;
 
   @override
-  List<Object?> get props => [id, invoiceNo, createdAt, total, paymentMethod, status];
+  List<Object?> get props => [
+    id,
+    invoiceNo,
+    createdAt,
+    total,
+    paymentMethod,
+    status,
+  ];
 }
 
 class ReturnItemInput extends Equatable {
@@ -378,11 +381,7 @@ class CartItem extends Equatable {
   final int qty;
   final double discount;
 
-  CartItem copyWith({
-    int? qty,
-    double? discount,
-    double? price,
-  }) {
+  CartItem copyWith({int? qty, double? discount, double? price}) {
     return CartItem(
       productId: productId,
       name: name,
@@ -397,15 +396,15 @@ class CartItem extends Equatable {
 
   @override
   List<Object?> get props => [
-        productId,
-        name,
-        sku,
-        barcode,
-        cost,
-        price,
-        qty,
-        discount,
-      ];
+    productId,
+    name,
+    sku,
+    barcode,
+    cost,
+    price,
+    qty,
+    discount,
+  ];
 }
 
 class DashboardMetrics extends Equatable {
@@ -439,14 +438,14 @@ class DashboardMetrics extends Equatable {
 
   @override
   List<Object?> get props => [
-        todaySales,
-        todayInvoices,
-        monthSales,
-        monthInvoices,
-        todayProfit,
-        monthProfit,
-        bestSellers,
-      ];
+    todaySales,
+    todayInvoices,
+    monthSales,
+    monthInvoices,
+    todayProfit,
+    monthProfit,
+    bestSellers,
+  ];
 }
 
 class BestSellerMetric extends Equatable {
@@ -497,12 +496,12 @@ class SaleCheckoutInput extends Equatable {
 
   @override
   List<Object?> get props => [
-        items,
-        orderDiscount,
-        taxEnabled,
-        taxRate,
-        paid,
-        paymentMethod,
-        customerId,
-      ];
+    items,
+    orderDiscount,
+    taxEnabled,
+    taxRate,
+    paid,
+    paymentMethod,
+    customerId,
+  ];
 }

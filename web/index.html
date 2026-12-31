@@ -1,38 +1,32 @@
 <!DOCTYPE html>
-<html>
-<head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="$FLUTTER_BASE_HREF">
-
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
-
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="mini_pos_inventory">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>mini_pos_inventory</title>
-  <link rel="manifest" href="manifest.json">
-</head>
-<body>
-  <script src="flutter_bootstrap.js" async></script>
-</body>
-</html>
+<html lang="en"><head>
+<base href="$FLUTTER_BASE_HREF">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172d32">
+<meta name="robots" content="noindex,nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RRJ">
+<link rel="apple-touch-icon" href="icons/Icon-192.png">
+<link rel="icon" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<title>RRJ Showroom</title>
+<style>body{background:#faf9f6;color:#172d32;font:16px system-ui;margin:0}#status{position:fixed;bottom:105px;left:50%;transform:translateX(-50%);z-index:9999999;border-radius:16px;background:#172d32;color:white;padding:9px 15px;font-size:13px;white-space:nowrap;pointer-events:none}</style>
+</head><body>
+<div id="loading" style="position:fixed;top:25%;width:100%;text-align:center"><img src="icons/Icon-192.png" width="80" style="border-radius:18px"><h2>RRJ Showroom</h2>Opening catalogue…</div>
+<script>
+const frame=new Promise(resolve=>addEventListener('flutter-first-frame',()=>{document.getElementById('loading')?.remove();resolve()},{once:true}));
+if(location.protocol!=='rrj:' && 'serviceWorker' in navigator){
+ const notice=document.createElement('div'); notice.id='status';notice.textContent='Preparing offline access…';document.body.append(notice);
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(async registration=>{
+ const worker=registration.installing;
+ if(worker)worker.addEventListener('statechange',()=>{if(worker.state==='redundant')notice.textContent='Offline setup failed · Reload on Wi-Fi'});
+ await Promise.all([frame,navigator.serviceWorker.ready]);
+ notice.textContent='Ready offline';setTimeout(()=>notice.remove(),4500);
+ }).catch(()=>notice.textContent='Offline setup failed · Reload on Wi-Fi');
+}
+</script>
+<script src="assets/nearby/link.js"></script>
+<script src="flutter_bootstrap.js" async></script>
+</body></html>
